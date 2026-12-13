@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # EL HOTEL — Proyecto web con IA
 
 Proyecto académico del Máster en UX/UI y Diseño Web. Sitio de un hotel boutique de inspiración mediterránea, desarrollado mediante IA a partir de referencias de diseño. Versión oficial: **11.3**.
@@ -49,3 +50,6 @@ Aceptación académica aprobada; no equivale a validación técnica completa. AC
 
 ## Documentación
 [SKILLS.md](SKILLS.md) · [PLAN.md](PLAN.md) · [GIT.md](GIT.md) · [AGENTS.md](AGENTS.md)
+=======
+# PET-6-IA
+
