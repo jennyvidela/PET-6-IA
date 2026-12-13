@@ -1,0 +1,226 @@
+/* Desktop First: ajustes globales de variables. */
+@media (max-width: 1024px) {
+    :root {
+        --margenLateral: var(--margenLateralTablet);
+        --tamanoHero: 3rem;
+        --tamanoH1: 2.5rem;
+        --tamanoH2: 2rem;
+        --tamanoH3: 1.375rem;
+        --tamanoH4: 1.125rem;
+    }
+
+    .cabecera > .contenedor, .piePagina > .contenedor { gap: var(--espacio16); }
+    .menuPrincipal a, .piePagina nav a { padding-inline: var(--espacio8); }
+}
+
+@media (max-width: 768px) {
+    :root {
+        --margenLateral: var(--margenLateralMovil);
+        --tamanoHero: 2.25rem;
+        --tamanoH1: 2rem;
+        --tamanoH2: 1.75rem;
+        --tamanoNavegacion: 1rem;
+        --separacionColumnas: 1.5rem;
+    }
+
+    .cabecera > .contenedor { flex-wrap: wrap; }
+    /* JavaScript controla el atributo hidden del botón y la navegación. */
+    .botonMenu:not([hidden]) { display: inline-flex; align-items: center; justify-content: center; }
+    .menuPrincipal { flex-basis: 100%; }
+    .menuPrincipal ul { flex-direction: column; align-items: stretch; }
+    .menuPrincipal a { width: 100%; }
+    .piePagina > .contenedor { flex-direction: column; align-items: flex-start; }
+    .piePagina nav ul { flex-wrap: wrap; }
+}
+
+@media (max-width: 425px) {
+    :root {
+        --margenLateral: 0.75rem;
+        --tamanoHero: 2rem;
+        --tamanoH1: 1.875rem;
+        --tamanoH2: 1.625rem;
+        --separacionColumnas: 1rem;
+        --separacionTarjetas: 1rem;
+    }
+
+    .grupoBotones { gap: var(--espacio8); }
+    .grupoBotones > * { width: 100%; }
+    .piePagina nav ul { flex-direction: column; align-items: flex-start; }
+    .tarjetaContenido, .tarjetaInformativa { padding: var(--espacio12); }
+}
+
+/* Inicio: adaptaciones Desktop First */
+@media (max-width: 1024px) {
+    main:has(> .reservas) .hero { min-height: 350px; }
+    main:has(> .reservas) .formularioReservas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    main:has(> .reservas) .introduccion { padding-block: var(--espacio64); }
+    main:has(> .reservas) .citaDestacada { padding-block: var(--espacio64); }
+}
+@media (max-width: 768px) {
+    main:has(> .reservas) .hero { min-height: 320px; }
+    main:has(> .reservas) .presentacion,
+    main:has(> .reservas) .introduccion { grid-template-columns: 1fr; padding-block: var(--espacio48); }
+    main:has(> .reservas) .grupoTarjetas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    main:has(> .reservas) .reservas { padding: var(--espacio24); }
+    main:has(> .reservas) .tarjetas { padding-bottom: var(--espacio48); }
+}
+@media (max-width: 425px) {
+    main:has(> .reservas) .hero { min-height: 280px; padding-block: var(--espacio32); }
+    main:has(> .reservas) .formularioReservas,
+    main:has(> .reservas) .grupoTarjetas { grid-template-columns: 1fr; }
+    main:has(> .reservas) .reservas,
+    main:has(> .reservas) .tarjetas .tarjetaContenido { padding: var(--espacio16); }
+    main:has(> .reservas) .presentacion,
+    main:has(> .reservas) .introduccion,
+    main:has(> .reservas) .citaDestacada { padding-block: var(--espacio32); }
+    main:has(> .reservas) .tarjetas { padding-bottom: var(--espacio32); }
+}
+
+/* El Hotel: adaptaciones Desktop First */
+@media (max-width: 1024px) {
+    .historiaHotel { grid-template-columns: repeat(2, minmax(0, 1fr)); padding-bottom: var(--espacio80); }
+    .lineaTiempo { grid-column: 1 / -1; padding: 0; }
+    .lineaTiempo ol { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .espaciosHotel { gap: var(--espacio32); padding-block: var(--espacio64); }
+    main:has(> .presentacionHotel) .tarjetaInformativa { padding: var(--espacio24); }
+    main:has(> .presentacionHotel) .citaDestacada { gap: var(--espacio32); margin-block: var(--espacio64); }
+    .bannerHotel > .contenedor { padding-inline: 0; }
+}
+@media (max-width: 768px) {
+    .presentacionHotel { padding-top: var(--espacio48); }
+    .imagenPanoramica { margin-top: var(--espacio32); }
+    .imagenPanoramica img { aspect-ratio: 2 / 1; }
+    .historiaHotel, .espaciosHotel { grid-template-columns: 1fr; padding-block: var(--espacio48); }
+    .lineaTiempo ol { grid-template-columns: 1fr; gap: var(--espacio24); }
+    main:has(> .presentacionHotel) .grupoTarjetas, .galeriaHotel { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    main:has(> .presentacionHotel) .citaDestacada { grid-template-columns: 1fr; padding: var(--espacio32); margin-block: var(--espacio48); }
+    main:has(> .presentacionHotel) .citaDestacada .botonPrincipal { justify-self: start; }
+    .bannerHotel > .contenedor { flex-direction: column; align-items: flex-start; }
+}
+@media (max-width: 425px) {
+    .presentacionHotel { padding-top: var(--espacio32); }
+    .imagenPanoramica img { aspect-ratio: 4 / 3; }
+    .historiaHotel, .espaciosHotel { padding-block: var(--espacio32); }
+    main:has(> .presentacionHotel) .grupoTarjetas, .galeriaHotel { grid-template-columns: 1fr; }
+    main:has(> .presentacionHotel) .grupoTarjetas { margin-top: var(--espacio24); }
+    main:has(> .presentacionHotel) .tarjetaInformativa { padding: var(--espacio16); }
+    main:has(> .presentacionHotel) .citaDestacada { padding: var(--espacio24); margin-block: var(--espacio32); gap: var(--espacio24); }
+    main:has(> .presentacionHotel) .citaDestacada .botonPrincipal, .bannerHotel .grupoBotones { width: 100%; }
+    .bannerHotel { padding-block: var(--espacio32); margin-bottom: var(--espacio24); }
+}
+
+/* Habitaciones: adaptaciones Desktop First */
+@media (max-width: 1024px) {
+    .listaHabitaciones { gap: var(--espacio64); }
+    .habitacion { gap: var(--espacio16); }
+    .fichaTecnica { padding: var(--espacio24) var(--espacio12); }
+    .tarifaHabitacion { grid-template-columns: minmax(0, 1fr) auto; }
+    .tarifaHabitacion .botonPrincipal { justify-self: stretch; }
+    .tarifaHabitacion .iconoEnlace { justify-self: end; }
+}
+@media (max-width: 768px) {
+    .presentacionHabitaciones { padding-top: var(--espacio48); }
+    .listaHabitaciones { padding-block: var(--espacio48); gap: var(--espacio64); }
+    .habitacion { grid-template-columns: minmax(0, 1fr); gap: var(--espacio24); }
+    .habitacionInvertida .sliderHabitacion, .habitacionInvertida .informacionHabitacion { grid-column: auto; grid-row: auto; }
+    .tarifaHabitacion { grid-template-columns: minmax(0, 1fr) auto auto auto; }
+}
+@media (max-width: 425px) {
+    .presentacionHabitaciones { padding-top: var(--espacio32); }
+    .listaHabitaciones { padding-block: var(--espacio32); gap: var(--espacio48); }
+    .sliderHabitacion .imagenPrincipal > img { aspect-ratio: 4 / 3; }
+    .controlesSlider { right: var(--espacio8); bottom: var(--espacio8); }
+    .miniaturas { gap: var(--espacio4); }
+    .fichaTecnica { padding-inline: 0; }
+    .fichaTecnica dl { grid-template-columns: 1fr; }
+    .tarifaHabitacion { grid-template-columns: minmax(0, 1fr) auto; gap: var(--espacio8); }
+    .tarifaHabitacion .botonPrincipal { padding-inline: var(--espacio12); }
+}
+
+/* Experiencias: adaptaciones Desktop First */
+@media (max-width: 1024px) {
+    .presentacionExperiencias { gap: var(--espacio32); }
+    .indicadoresExperiencias { gap: var(--espacio24); }
+    .bloqueGastronomia { gap: var(--espacio24); padding: var(--espacio24); }
+    .cocteleria { margin-block: var(--espacio64); gap: var(--espacio24); }
+    .actividadesBienestar { padding-top: var(--espacio80); }
+    .informacionBienestar { padding-inline: var(--espacio12); }
+    .cabeceraTarjeta { flex-wrap: wrap; }
+}
+@media (max-width: 768px) {
+    .presentacionExperiencias, .bloqueGastronomia, .cocteleria { grid-template-columns: minmax(0, 1fr); }
+    .presentacionExperiencias { gap: var(--espacio16); }
+    .detallePresentacion { padding-top: 0; }
+    .cocteleria { margin-block: var(--espacio48); }
+    .imagenCocteleria img { aspect-ratio: 2 / 1; }
+    .bannerBienestar { padding-block: var(--espacio48); }
+    .bannerBienestar > .contenedor { flex-direction: column; align-items: flex-start; gap: var(--espacio24); }
+    .actividadesBienestar { grid-template-columns: repeat(2, minmax(0, 1fr)); padding-top: var(--espacio64); }
+}
+@media (max-width: 425px) {
+    .presentacionExperiencias { margin-top: var(--espacio16); }
+    .indicadoresExperiencias { gap: var(--espacio16); }
+    .bloqueGastronomia, .cocteleria { padding: var(--espacio16); gap: var(--espacio16); }
+    .accionesGastronomia { align-items: flex-start; flex-direction: column; }
+    .accionesGastronomia .grupoBotones { width: 100%; flex-wrap: nowrap; }
+    .accionesGastronomia .botonPrincipal { flex: 1; width: auto; }
+    .accionesGastronomia .botonMenuGastronomia { width: 44px; flex-shrink: 0; }
+    .cocteleria { margin-block: var(--espacio32); }
+    .imagenCocteleria img { aspect-ratio: 4 / 3; }
+    .bannerBienestar { padding-block: var(--espacio32); }
+    .bannerBienestar .botonPrincipal { width: 100%; }
+    .actividadesBienestar { grid-template-columns: 1fr; padding-top: var(--espacio48); }
+    .informacionBienestar { padding-inline: var(--espacio8); }
+}
+
+/* Contacto: adaptaciones Desktop First */
+@media (max-width: 1024px) {
+    .presentacionContacto { padding-block: var(--espacio64); }
+    .bloqueContacto { gap: var(--espacio24); }
+    .contenedorFormulario { padding: var(--espacio24) var(--espacio24) var(--espacio64); }
+    .camposFormulario { gap: var(--espacio16) var(--espacio24); }
+    .datosContacto { padding: var(--espacio32); }
+    .ubicacionContacto { padding-block: var(--espacio64); }
+}
+@media (max-width: 768px) {
+    .presentacionContacto, .bloqueContacto { grid-template-columns: minmax(0, 1fr); }
+    .presentacionContacto { padding-block: var(--espacio48); }
+    .contenedorFormulario { padding-bottom: var(--espacio32); }
+    .camposFormulario { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .datosContacto dl { gap: var(--espacio24); }
+    .ubicacionContacto { padding-block: var(--espacio48); }
+    .ubicacionContacto h2 { margin-bottom: var(--espacio24); }
+    .mapaContacto { aspect-ratio: 16 / 9; }
+}
+@media (max-width: 425px) {
+    .presentacionContacto { padding-block: var(--espacio32); gap: var(--espacio16); }
+    .contenedorFormulario, .datosContacto { padding: var(--espacio16); }
+    .camposFormulario { grid-template-columns: minmax(0, 1fr); }
+    .formularioContacto { margin-top: var(--espacio24); }
+    .formularioContacto .botonEnviar { width: 100%; }
+    .ubicacionContacto { padding-block: var(--espacio32); }
+    .contenedorMapa { padding: var(--espacio8); }
+    .mapaContacto { aspect-ratio: 4 / 3; }
+}
+
+/* Fase 4.9: ajustes transversales de legibilidad y adaptación. */
+@media (max-width: 768px) {
+    .formularioContacto input:not([type="checkbox"]),
+    .formularioContacto select,
+    .formularioContacto textarea {
+        font-size: 1rem;
+    }
+    .bannerHotel .grupoBotones {
+        max-width: 100%;
+        flex-shrink: 1;
+    }
+}
+@media (max-width: 425px) {
+    .formularioContacto .aceptacionCondiciones input {
+        flex-shrink: 0;
+    }
+    .tarifaHabitacion .botonPrincipal {
+        min-width: 0;
+        white-space: normal;
+    }
+}

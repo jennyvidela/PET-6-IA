@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inicio | EL HOTEL</title>
+    <meta name="description" content="Descubre un hotel boutique de inspiración mediterránea, sus habitaciones, espacios y experiencias de gastronomía y bienestar.">
+    <link rel="stylesheet" href="css/estilos.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <script src="js/menu.js" defer></script>
+    <script src="js/inicio.js" defer></script>
+</head>
+<body>
+    <a class="saltoContenido" href="#contenidoPrincipal">Saltar al contenido principal</a>
+    <!-- Cabecera y navegación principal -->
+    <header class="cabecera">
+        <div class="contenedor">
+            <a class="logotipo" href="index.html">EL HOTEL</a>
+            <!-- El menú móvil se activa con JavaScript; sin él, los enlaces siguen visibles. -->
+            <button class="botonMenu" type="button"
+                    aria-label="Abrir menú" aria-expanded="false"
+                    aria-controls="menuPrincipal" hidden>
+                <span aria-hidden="true">☰</span>
+            </button>
+            <nav id="menuPrincipal" class="menuPrincipal" aria-label="Navegación principal">
+                <ul>
+                    <li><a class="activo" href="index.html" aria-current="page">Inicio</a></li>
+                    <li><a href="hotel.html">El Hotel</a></li>
+                    <li><a href="habitaciones.html">Habitaciones</a></li>
+                    <li><a href="experiencias.html">Experiencias</a></li>
+                    <li><a href="contacto.html">Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <main id="contenidoPrincipal" tabindex="-1">
+        <!-- Reproductor de vídeo del hotel. -->
+        <section class="hero">
+            <img class="imagenHero" src="assets/imagenes/solarium.jpg" alt="Terraza del hotel con tumbonas y vistas al mar" width="1584" height="672">
+            <h1>Lorem ipsum dolor sit amet</h1>
+            <button class="botonReproducir" type="button" aria-label="Reproducir vídeo" aria-haspopup="dialog" aria-controls="modalVideo" disabled>▶</button>
+        </section>
+        <dialog id="modalVideo" class="modalVideo" aria-labelledby="tituloVideo">
+            <div class="cabeceraVideo">
+                <h2 id="tituloVideo">Vídeo del hotel</h2>
+                <button class="botonCerrarVideo" type="button" aria-label="Cerrar vídeo" autofocus>×</button>
+            </div>
+            <video id="videoHotel" controls playsinline preload="none" aria-label="Vídeo del hotel">
+                <source src="assets/videos/hotel.mp4" type="video/mp4">
+                Tu navegador no permite reproducir este vídeo.
+            </video>
+            <p id="mensajeVideo" role="status"></p>
+        </dialog>
+        <section class="presentacion contenedor">
+            <h2>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</h2>
+            <div>
+                <p>Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.</p>
+                <!-- Destinos pendientes: sustituir por enlaces cuando se confirmen. -->
+                <div class="grupoBotones">
+                    <button class="botonPrincipal" type="button" disabled>Lorem ipsum</button>
+                    <button class="botonSecundario" type="button" disabled>Dolor sit</button>
+                </div>
+            </div>
+        </section>
+        <!-- Las fechas se inicializan mediante JavaScript. -->
+        <section class="reservas contenedor" aria-labelledby="tituloReservas">
+            <h2 id="tituloReservas">Lorem ipsum // Dolor</h2>
+            <form class="formularioReservas">
+                <div class="campo">
+                    <label for="entrada">[01] Fecha de entrada</label>
+                    <input type="date" id="entrada" name="entrada" required>
+                </div>
+                <div class="campo">
+                    <label for="salida">[02] Fecha de salida</label>
+                    <input type="date" id="salida" name="salida" required>
+                </div>
+                <div class="campo">
+                    <label for="huespedes">[03] Número de huéspedes</label>
+                    <select id="huespedes" name="huespedes" required>
+                        <option value="1">01 huésped</option>
+                        <!-- Opciones adicionales pendientes de confirmación. -->
+                    </select>
+                </div>
+                <button class="botonPrincipal" type="submit" disabled>Consultar reserva <span aria-hidden="true">→</span></button>
+            </form>
+            <p id="mensajeReservas" role="status" aria-live="polite"></p>
+        </section>
+        <section class="introduccion contenedor">
+            <h2>Lorem ipsum dolor sit</h2>
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer nec odio. Praesent libero. Sed cursus ante dapibus diam. Sed nisi. Nulla quis sem at nibh elementum imperdiet. Duis sagittis ipsum. Praesent mauris. Fusce nec tellus sed augue semper porta. Mauris massa. Vestibulum lacinia arcu eget nulla.</p>
+            <p>Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Curabitur sodales ligula in libero. Sed dignissim lacinia nunc. Curabitur tortor. Pellentesque nibh. Aenean quam. In scelerisque sem at dolor. Maecenas mattis. Sed convallis tristique sem. Proin ut ligula vel nunc egestas porttitor.</p>
+        </section>
+        <section class="tarjetas contenedor">
+            <h2>Lorem ipsum</h2>
+            <div class="grupoTarjetas">
+                <article class="tarjeta">
+                    <img src="assets/imagenes/tarjetaHabitacion.jpg" alt="Habitación con cama doble, muro de piedra y ventanal arqueado" width="1376" height="768" loading="lazy">
+                    <div class="tarjetaContenido">
+                        <h3>Lorem ipsum</h3>
+                        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam.</p>
+                    </div>
+                </article>
+                <article class="tarjeta">
+                    <img src="assets/imagenes/tarjetaTerraza.jpg" alt="Terraza de piedra con arco y vistas al mar" width="1376" height="768" loading="lazy">
+                    <div class="tarjetaContenido">
+                        <h3>Lorem ipsum</h3>
+                        <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident.</p>
+                    </div>
+                </article>
+                <article class="tarjeta">
+                    <img src="assets/imagenes/tarjetaPiscina.jpg" alt="Piscina del hotel al atardecer con iluminación cálida" width="1376" height="768" loading="lazy">
+                    <div class="tarjetaContenido">
+                        <h3>Lorem ipsum</h3>
+                        <p>Sunt in culpa qui officia deserunt mollit anim id est laborum. Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque.</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+        <section class="citaDestacada" aria-label="Cita destacada">
+            <blockquote class="contenedor">“Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus lacinia odio vitae vestibulum vestibulum. Cras venenatis euismod malesuada.”</blockquote>
+        </section>
+    </main>
+    <footer class="piePagina">
+        <div class="contenedor">
+            <a class="logotipo" href="index.html">EL HOTEL</a>
+            <nav aria-label="Navegación del pie de página">
+                <ul>
+                    <li><a href="index.html" aria-current="page">Inicio</a></li>
+                    <li><a href="hotel.html">El Hotel</a></li>
+                    <li><a href="habitaciones.html">Habitaciones</a></li>
+                    <li><a href="experiencias.html">Experiencias</a></li>
+                    <li><a href="contacto.html">Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+    </footer>
+</body>
+</html>

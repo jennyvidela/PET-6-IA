@@ -1,0 +1,939 @@
+/* 1. Variables globales */
+:root {
+    --colorFondo: #F6F2E9;
+    --colorTexto: #30332E;
+    --colorPrincipal: #A65F49;
+    --colorSecundario: #D8C8AD;
+    --colorAcento: #788568;
+    --colorOscuro: #0A120D;
+    --colorBlanco: #FFFFFF;
+    --colorNegro: #000000;
+    --colorFondoCampo: #EFE9DC;
+    --colorBorde: #D8C8AD;
+    --colorHover: #854A39;
+    --colorError: #A63232;
+    --colorExito: #426342;
+
+    --fuenteTitulos: "Playfair Display", Georgia, serif;
+    --fuenteTextos: "Inter", Arial, sans-serif;
+    --tamanoHero: 4rem;
+    --tamanoH1: 3rem;
+    --tamanoH2: 2.25rem;
+    --tamanoH3: 1.5rem;
+    --tamanoH4: 1.25rem;
+    --tamanoTexto: 1rem;
+    --tamanoNavegacion: 0.875rem;
+    --tamanoBoton: 0.875rem;
+    --tamanoEtiqueta: 0.75rem;
+    --interlineadoTitulos: 1.2;
+    --interlineadoTexto: 1.6;
+
+    --espacio4: 0.25rem;
+    --espacio8: 0.5rem;
+    --espacio12: 0.75rem;
+    --espacio16: 1rem;
+    --espacio24: 1.5rem;
+    --espacio32: 2rem;
+    --espacio48: 3rem;
+    --espacio64: 4rem;
+    --espacio80: 5rem;
+    --espacio96: 6rem;
+    --espacio120: 7.5rem;
+
+    --anchoContenedor: 1280px;
+    --margenLateral: 2rem;
+    --margenLateralTablet: 1.5rem;
+    --margenLateralMovil: 1rem;
+    --separacionColumnas: 2rem;
+    --separacionTarjetas: 1.5rem;
+    --grosorBorde: 1px;
+    --radioBorde: 0px;
+    --alturaCampo: 44px;
+    --alturaBoton: 44px;
+    --duracionTransicion: 200ms;
+    --opacidadHero: 0.30;
+}
+
+/* 2. Reset básico */
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+body, h1, h2, h3, h4, h5, h6, p, figure, blockquote, dl, dd {
+    margin: 0;
+}
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+[hidden] {
+    display: none !important;
+}
+
+/* 3. Fuentes locales variables */
+@font-face {
+    font-family: "Playfair Display";
+    src: url("../assets/fuentes/playfairDisplay.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400 900;
+    font-display: swap;
+}
+@font-face {
+    font-family: "Playfair Display";
+    src: url("../assets/fuentes/playfairDisplayItalic.woff2") format("woff2");
+    font-style: italic;
+    font-weight: 400 900;
+    font-display: swap;
+}
+@font-face {
+    font-family: "Inter";
+    src: url("../assets/fuentes/inter.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+}
+@font-face {
+    font-family: "Inter";
+    src: url("../assets/fuentes/interItalic.woff2") format("woff2");
+    font-style: italic;
+    font-weight: 100 900;
+    font-display: swap;
+}
+
+
+/* 4. Estilos generales */
+html {
+    font-size: 100%;
+}
+body {
+    background-color: var(--colorFondo);
+    color: var(--colorTexto);
+    font-family: var(--fuenteTextos);
+    font-size: var(--tamanoTexto);
+    font-weight: 400;
+    line-height: var(--interlineadoTexto);
+    overflow-wrap: break-word;
+}
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--fuenteTitulos);
+    font-weight: 400;
+    line-height: var(--interlineadoTitulos);
+}
+h1 { font-size: var(--tamanoH1); }
+h2 { font-size: var(--tamanoH2); }
+h3 { font-size: var(--tamanoH3); }
+h4 { font-size: var(--tamanoH4); }
+:focus-visible {
+    outline: 2px solid var(--colorOscuro);
+    outline-offset: 3px;
+}
+
+/* 5. Contenedor reutilizable */
+.contenedor {
+    width: calc(100% - var(--margenLateral) * 2);
+    max-width: var(--anchoContenedor);
+    margin-inline: auto;
+}
+
+/* 6. Cabecera y navegación */
+.cabecera, .piePagina {
+    background-color: var(--colorFondo);
+}
+.cabecera > .contenedor, .piePagina > .contenedor {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--espacio24);
+    padding-block: var(--espacio16);
+}
+.logotipo {
+    font-family: var(--fuenteTitulos);
+    font-weight: 500;
+    font-size: 1.25rem;
+    color: var(--colorTexto);
+    text-decoration: none;
+    flex-shrink: 0;
+}
+.menuPrincipal ul, .piePagina nav ul {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--espacio8);
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+.menuPrincipal a, .piePagina nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--alturaBoton);
+    padding: var(--espacio8) var(--espacio12);
+    color: var(--colorTexto);
+    font-size: var(--tamanoNavegacion);
+    text-decoration: none;
+    transition: color var(--duracionTransicion), background-color var(--duracionTransicion);
+}
+.menuPrincipal a.activo, .menuPrincipal a[aria-current="page"] {
+    background-color: var(--colorPrincipal);
+    color: var(--colorBlanco);
+}
+.menuPrincipal a:not([aria-current="page"]):hover, .piePagina nav a:hover {
+    color: var(--colorHover);
+    text-decoration: underline;
+}
+.botonMenu {
+    display: none;
+    min-width: var(--alturaBoton);
+    min-height: var(--alturaBoton);
+    background: transparent;
+    border: var(--grosorBorde) solid var(--colorTexto);
+    color: var(--colorTexto);
+    font: inherit;
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+/* 7. Botones reutilizables */
+.botonPrincipal, .botonSecundario, .botonTexto, .botonTarjeta, .botonEnviar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--espacio8);
+    min-height: var(--alturaBoton);
+    max-width: 100%;
+    padding: var(--espacio8) var(--espacio24);
+    border: var(--grosorBorde) solid transparent;
+    border-radius: var(--radioBorde);
+    font-family: var(--fuenteTextos);
+    font-size: var(--tamanoBoton);
+    font-weight: 500;
+    line-height: 1.4;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color var(--duracionTransicion), color var(--duracionTransicion);
+}
+.botonPrincipal, .botonEnviar {
+    background-color: var(--colorPrincipal);
+    color: var(--colorBlanco);
+}
+.botonSecundario {
+    background-color: var(--colorFondo);
+    border-color: var(--colorTexto);
+    color: var(--colorTexto);
+}
+.botonTexto, .botonTarjeta {
+    background: transparent;
+    color: var(--colorTexto);
+    padding-inline: 0;
+    justify-content: flex-start;
+    text-align: left;
+}
+.botonPrincipal:not(:disabled):hover, .botonEnviar:not(:disabled):hover {
+    background-color: var(--colorHover);
+}
+.botonSecundario:not(:disabled):hover {
+    background-color: var(--colorTexto);
+    color: var(--colorBlanco);
+}
+.botonTexto:not(:disabled):hover, .botonTarjeta:not(:disabled):hover {
+    text-decoration: underline;
+    color: var(--colorHover);
+}
+button:disabled {
+    cursor: not-allowed;
+}
+/* Los botones desactivados provisionalmente conservan su apariencia de diseño. */
+.grupoBotones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espacio16);
+    align-items: center;
+}
+
+/* 8. Campos de formulario compartidos */
+.campo, .campoFormulario {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espacio8);
+    min-width: 0;
+}
+.campo label, .campoFormulario label {
+    font-size: var(--tamanoEtiqueta);
+    font-weight: 500;
+}
+.campo input, .campo select, .campoFormulario input,
+.campoFormulario select, .campoFormulario textarea {
+    width: 100%;
+    min-width: 0;
+    min-height: var(--alturaCampo);
+    padding: var(--espacio8) var(--espacio12);
+    border: var(--grosorBorde) solid var(--colorTexto);
+    border-radius: var(--radioBorde);
+    background-color: var(--colorFondoCampo);
+    color: var(--colorTexto);
+    font: inherit;
+}
+.campoFormulario textarea {
+    resize: vertical;
+}
+.campo input:disabled, .campo select:disabled,
+.campoFormulario input:disabled, .campoFormulario select:disabled,
+.campoFormulario textarea:disabled {
+    background-color: var(--colorSecundario);
+    cursor: not-allowed;
+}
+.aceptacionCondiciones {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--espacio8);
+    font-size: var(--tamanoEtiqueta);
+}
+.aceptacionCondiciones input {
+    flex-shrink: 0;
+    accent-color: var(--colorPrincipal);
+}
+.mensajeEnviado:empty { margin: 0; height: 0; overflow: hidden; }
+.mensajeEnviado { color: var(--colorExito); }
+
+/* 9. Componentes reutilizables */
+.tarjeta {
+    border: var(--grosorBorde) solid var(--colorBorde);
+    min-width: 0;
+}
+.tarjetaContenido, .tarjetaInformativa {
+    padding: var(--espacio16);
+}
+.tarjetaContenido h3, .tarjetaInformativa h3 {
+    margin-bottom: var(--espacio8);
+}
+
+/* 15. Pie de página */
+.piePagina > .contenedor {
+    border-top: var(--grosorBorde) solid var(--colorBorde);
+}
+.piePagina nav a { font-size: var(--tamanoEtiqueta); }
+
+/* 10. Inicio: hero y presentación */
+main:has(> .reservas) .hero {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--espacio16);
+    min-height: 395px;
+    padding: var(--espacio48) var(--margenLateral);
+    text-align: center;
+    color: var(--colorBlanco);
+}
+main:has(> .reservas) .hero .imagenHero {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -2;
+}
+main:has(> .reservas) .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgb(0 0 0 / var(--opacidadHero));
+    z-index: -1;
+}
+main:has(> .reservas) .hero h1 {
+    max-width: 700px;
+    font-size: var(--tamanoHero);
+    font-weight: 500;
+    line-height: 1.05;
+}
+main:has(> .reservas) .botonReproducir {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--colorFondo);
+    color: var(--colorPrincipal);
+    font-size: 1rem;
+}
+main:has(> .reservas) .presentacion {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--separacionColumnas);
+    align-items: start;
+    padding-block: var(--espacio64);
+}
+main:has(> .reservas) .presentacion h2 { max-width: 540px; }
+main:has(> .reservas) .presentacion .grupoBotones { margin-top: var(--espacio24); }
+main:has(> .reservas) .presentacion .botonSecundario { border-color: var(--colorAcento); }
+
+/* Inicio: selector de reservas */
+main:has(> .reservas) .reservas {
+    background: var(--colorSecundario);
+    padding: var(--espacio32);
+}
+main:has(> .reservas) .reservas h2 {
+    font-family: var(--fuenteTextos);
+    font-size: var(--tamanoEtiqueta);
+    margin-bottom: var(--espacio12);
+}
+main:has(> .reservas) .formularioReservas {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: end;
+    gap: var(--espacio24);
+}
+main:has(> .reservas) .formularioReservas .campo input,
+main:has(> .reservas) .formularioReservas .campo select { background: var(--colorFondo); }
+main:has(> .reservas) .formularioReservas .botonPrincipal { justify-content: space-between; }
+
+/* Inicio: introducción y tarjetas */
+main:has(> .reservas) .introduccion {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--separacionColumnas);
+    align-items: start;
+    padding-block: var(--espacio80);
+}
+main:has(> .reservas) .tarjetas { padding-bottom: var(--espacio64); }
+main:has(> .reservas) .tarjetas > h2 { margin-bottom: var(--espacio32); }
+main:has(> .reservas) .grupoTarjetas {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--separacionColumnas);
+}
+main:has(> .reservas) .tarjetas .tarjeta > img {
+    width: 100%;
+    aspect-ratio: 2 / 1;
+    object-fit: cover;
+}
+main:has(> .reservas) .tarjetas .tarjetaContenido { padding: var(--espacio24); }
+main:has(> .reservas) .tarjetas .tarjetaContenido h3 { font-size: var(--tamanoH4); }
+
+/* Inicio: cita editorial */
+main:has(> .reservas) .citaDestacada {
+    background: var(--colorSecundario);
+    padding-block: var(--espacio96);
+    text-align: center;
+}
+main:has(> .reservas) .citaDestacada blockquote {
+    max-width: 900px;
+    font-family: var(--fuenteTitulos);
+    font-size: var(--tamanoH2);
+    line-height: var(--interlineadoTitulos);
+}
+
+/* 11. El Hotel: presentación y fotografía panorámica */
+.presentacionHotel {
+    padding-top: var(--espacio64);
+}
+.presentacionHotel > p {
+    max-width: 520px;
+    margin-top: var(--espacio12);
+    font-size: var(--tamanoH4);
+}
+.imagenPanoramica {
+    margin-top: var(--espacio64);
+}
+.imagenPanoramica img {
+    width: 100%;
+    aspect-ratio: 3 / 1;
+    object-fit: cover;
+}
+
+/* Historia y cronología */
+.historiaHotel {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--separacionColumnas);
+    align-items: start;
+    padding-block: var(--espacio64) var(--espacio120);
+}
+.bloqueHistoria .subtitulo {
+    font-size: var(--tamanoEtiqueta);
+    font-weight: 600;
+    margin-bottom: var(--espacio16);
+}
+.bloqueHistoria h2 {
+    font-size: var(--tamanoH3);
+    margin-bottom: var(--espacio16);
+}
+.lineaTiempo {
+    padding: var(--espacio32);
+}
+.lineaTiempo h2, .lineaTiempo h3 {
+    font-family: var(--fuenteTextos);
+    font-size: var(--tamanoEtiqueta);
+    font-weight: 600;
+}
+.lineaTiempo ol {
+    display: grid;
+    gap: var(--espacio32);
+    list-style: none;
+    padding: 0;
+    margin: var(--espacio32) 0 0;
+}
+.lineaTiempo time {
+    display: block;
+    font-family: var(--fuenteTitulos);
+    font-size: var(--tamanoH3);
+    font-weight: 600;
+    line-height: 1.2;
+}
+.lineaTiempo li p { font-size: var(--tamanoEtiqueta); }
+
+/* Tarjetas informativas: alcance exclusivo de El Hotel */
+main:has(> .presentacionHotel) .tarjetas > p {
+    max-width: 800px;
+    margin-top: var(--espacio16);
+}
+main:has(> .presentacionHotel) .grupoTarjetas {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--separacionColumnas);
+    margin-top: var(--espacio48);
+}
+main:has(> .presentacionHotel) .tarjetaInformativa {
+    display: flex;
+    flex-direction: column;
+    padding: var(--espacio32);
+}
+main:has(> .presentacionHotel) .tarjetaInformativa p {
+    margin-bottom: var(--espacio12);
+}
+main:has(> .presentacionHotel) .botonTarjeta {
+    margin-top: auto;
+    padding-inline: 0;
+    justify-content: space-between;
+    width: 100%;
+}
+
+/* Espacios y galería editorial */
+.espaciosHotel {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--espacio64);
+    align-items: center;
+    padding-block: var(--espacio96);
+}
+.espaciosHotel h2 { margin-bottom: var(--espacio24); }
+.espaciosHotel img, .tarjetaGaleria img {
+    width: 100%;
+    aspect-ratio: 1.92 / 1;
+    object-fit: cover;
+    border: var(--grosorBorde) solid var(--colorBorde);
+}
+.galeriaHotel {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--separacionColumnas);
+}
+.tarjetaGaleria h2 {
+    font-family: var(--fuenteTextos);
+    font-size: var(--tamanoEtiqueta);
+    font-weight: 600;
+    margin-block: var(--espacio16);
+}
+.tarjetaGaleria p { font-size: 0.875rem; }
+
+/* Cita editorial y banner final */
+main:has(> .presentacionHotel) .citaDestacada {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--espacio64);
+    border: var(--grosorBorde) solid var(--colorBorde);
+    margin-block: var(--espacio96);
+    padding: var(--espacio48);
+}
+main:has(> .presentacionHotel) .citaDestacada blockquote {
+    font-family: var(--fuenteTitulos);
+    font-size: var(--tamanoH3);
+    line-height: var(--interlineadoTitulos);
+}
+.bannerHotel {
+    background: var(--colorSecundario);
+    padding-block: var(--espacio48);
+    margin-bottom: var(--espacio48);
+}
+.bannerHotel > .contenedor {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--separacionColumnas);
+    padding-inline: var(--espacio64);
+}
+.bannerHotel h2 { font-size: var(--tamanoH4); }
+.bannerHotel p { font-size: 0.875rem; margin-top: var(--espacio8); }
+.bannerHotel .grupoBotones { flex-shrink: 0; }
+.bannerHotel .botonSecundario { border-color: var(--colorAcento); }
+
+/* Habitaciones: presentación y distribución alternada */
+.presentacionHabitaciones { padding-top: var(--espacio64); }
+.presentacionHabitaciones > p {
+    max-width: 640px;
+    margin-top: var(--espacio24);
+}
+.listaHabitaciones {
+    display: grid;
+    gap: var(--espacio96);
+    padding-block: var(--espacio64) var(--espacio48);
+}
+.habitacion {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--espacio24);
+    align-items: start;
+}
+.habitacionInvertida .sliderHabitacion { grid-column: 2; grid-row: 1; }
+.habitacionInvertida .informacionHabitacion { grid-column: 1; grid-row: 1; }
+
+/* Galerías: controles visuales; interacción pendiente de JavaScript */
+.sliderHabitacion { min-width: 0; }
+.sliderHabitacion .imagenPrincipal { position: relative; }
+.sliderHabitacion .imagenPrincipal > img {
+    width: 100%;
+    aspect-ratio: 1.59 / 1;
+    object-fit: cover;
+}
+.controlesSlider {
+    position: absolute;
+    right: var(--espacio16);
+    bottom: var(--espacio16);
+    display: flex;
+    gap: var(--espacio8);
+}
+.controlesSlider button {
+    display: grid;
+    place-items: center;
+    width: var(--alturaBoton);
+    height: var(--alturaBoton);
+    border: 1px solid var(--colorBorde);
+    background: var(--colorFondo);
+    color: var(--colorTexto);
+    font: inherit;
+    cursor: pointer;
+}
+.miniaturas {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--espacio8);
+    margin-top: var(--espacio4);
+}
+.botonMiniatura {
+    min-width: 0;
+    aspect-ratio: 1;
+}
+.botonMiniatura {
+    position: relative;
+    padding: 0;
+    border: 0;
+    background: var(--colorFondo);
+    cursor: pointer;
+}
+.botonMiniatura img { width: 100%; height: 100%; object-fit: cover; }
+.botonMiniatura[aria-pressed="true"], .botonMiniatura.activa {
+    outline: 3px solid var(--colorPrincipal);
+    outline-offset: -3px;
+}
+.botonMiniatura[aria-pressed="true"]::after, .botonMiniatura.activa::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 3px solid var(--colorPrincipal);
+    pointer-events: none;
+}
+.controlesSlider button:not(:disabled):hover { background: var(--colorSecundario); }
+.botonMiniatura:not(:disabled):hover { outline: 2px solid var(--colorPrincipal); outline-offset: -2px; }
+.controlesSlider button:disabled, .botonMiniatura:disabled { cursor: not-allowed; opacity: 1; }
+
+/* Descripción, ficha técnica y tarifa */
+.informacionHabitacion { min-width: 0; display: flex; flex-direction: column; }
+.informacionHabitacion > p { margin-top: var(--espacio24); }
+.fichaTecnica { padding: var(--espacio32) var(--espacio24); }
+.cabeceraFicha { display: flex; justify-content: space-between; align-items: baseline; gap: var(--espacio12); }
+.cabeceraFicha h3, .estadoHabitacion {
+    font-family: var(--fuenteTextos);
+    font-size: var(--tamanoEtiqueta);
+    color: var(--colorTexto);
+    font-weight: 600;
+}
+.fichaTecnica dl {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--espacio16) var(--espacio24);
+    margin-top: var(--espacio16);
+}
+.datoFicha:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.datoFicha dt { color: var(--colorTexto); font-size: 0.875rem; }
+.datoFicha dd { font-size: 0.875rem; font-weight: 600; }
+.tarifaHabitacion {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto auto;
+    align-items: center;
+    gap: var(--espacio12);
+    background: var(--colorSecundario);
+    padding: var(--espacio16);
+    margin-top: var(--espacio16);
+}
+.tarifaHabitacion > div > p:first-child { font-size: var(--tamanoEtiqueta); color: var(--colorTexto); }
+.precioHabitacion { font-family: var(--fuenteTitulos); font-size: var(--tamanoH3); font-weight: 600; }
+.tarifaHabitacion > p { font-size: var(--tamanoEtiqueta); }
+.tarifaHabitacion .botonPrincipal { font-size: var(--tamanoEtiqueta); }
+.tarifaHabitacion .iconoEnlace { font-size: 1.25rem; }
+
+/*  Experiencias: estilos específicos (fase 4.7) */
+.presentacionExperiencias {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--espacio64);
+    padding-block: var(--espacio24);
+    background: var(--colorBlanco);
+    box-shadow: 0 0 0 100vmax var(--colorBlanco);
+    clip-path: inset(0 -100vmax);
+    margin-top: var(--espacio32);
+}
+.tituloPresentacion p { margin-top: var(--espacio12); }
+.detallePresentacion { padding-top: var(--espacio16); }
+.indicadoresExperiencias {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espacio48);
+    list-style: none;
+    padding: 0;
+    margin: var(--espacio32) 0 0;
+}
+.indicadoresExperiencias li { display: flex; flex-direction: column; }
+.indicadoresExperiencias strong { font-family: var(--fuenteTitulos); font-size: var(--tamanoH3); line-height: 1.2; }
+.indicadoresExperiencias span { font-size: var(--tamanoEtiqueta); }
+.gastronomia { padding-top: var(--espacio24); }
+.gastronomia > p { max-width: 680px; margin-top: var(--espacio24); }
+.bloqueGastronomia {
+    display: grid;
+    grid-template-columns: minmax(0, 38%) minmax(0, 1fr);
+    gap: var(--espacio32);
+    border: var(--grosorBorde) solid var(--colorBorde);
+    padding: var(--espacio32) var(--espacio32) var(--espacio80);
+    margin-top: var(--espacio8);
+    align-items: start;
+}
+.imagenGastronomia img { width: 100%; aspect-ratio: 1.53 / 1; object-fit: cover; }
+.informacionGastronomia h3 {
+    font-family: var(--fuenteTextos);
+    font-size: var(--tamanoEtiqueta);
+    font-weight: 600;
+    border-top: var(--grosorBorde) solid var(--colorBorde);
+    padding-top: var(--espacio16);
+}
+.listaMenu { padding: 0; margin: var(--espacio16) 0; list-style: none; counter-reset: pasoMenu; }
+.listaMenu li { display: flex; gap: var(--espacio8); align-items: baseline; counter-increment: pasoMenu; font-size: .875rem; margin-bottom: var(--espacio8); }
+.listaMenu li::before { content: counter(pasoMenu, upper-roman) "."; flex-shrink: 0; }
+.listaMenu li span:last-child { margin-left: auto; font-size: var(--tamanoEtiqueta); flex-shrink: 0; }
+.accionesGastronomia { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--espacio16); border-top: var(--grosorBorde) solid var(--colorBorde); padding-top: var(--espacio24); }
+.gastronomia .horarios, .cocteleria .horarios { font-size: var(--tamanoEtiqueta); color: var(--colorTexto); max-width: 240px; }
+.botonMenuGastronomia { min-width: 44px; min-height: 44px; border: var(--grosorBorde) solid var(--colorBorde); background: transparent; color: var(--colorTexto); font: inherit; }
+.cocteleria { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--espacio32); align-items: center; border: var(--grosorBorde) solid var(--colorBorde); padding: var(--espacio24); margin-block: var(--espacio96); }
+.informacionCocteleria > p { margin-top: var(--espacio16); }
+.informacionCocteleria .horarios { margin-top: var(--espacio32); }
+.informacionCocteleria .botonTexto { border-bottom-color: var(--colorPrincipal); }
+.imagenCocteleria { position: relative; }
+.imagenCocteleria img { width: 100%; aspect-ratio: 2.85 / 1; object-fit: cover; }
+.imagenCocteleria::after { content: ""; position: absolute; inset: 0; background: rgb(0 0 0 / 35%); pointer-events: none; }
+.textoSuperpuesto { position: absolute; inset: 0; display: grid; place-items: center; color: var(--colorBlanco); z-index: 1; text-align: center; padding: var(--espacio16); }
+.bannerBienestar { background: var(--colorSecundario); padding-block: var(--espacio64); }
+.bannerBienestar > .contenedor { display: flex; justify-content: space-between; align-items: center; gap: var(--espacio48); max-width: 1000px; }
+.bannerBienestar p { max-width: 520px; margin-top: var(--espacio16); font-size: .875rem; }
+.bannerBienestar .botonPrincipal { flex-shrink: 0; }
+.actividadesBienestar { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--espacio24); padding-block: var(--espacio120) var(--espacio24); }
+.tarjetaBienestar { display: flex; flex-direction: column; min-width: 0; }
+.imagenBienestar img { width: 100%; aspect-ratio: 1.07 / 1; object-fit: cover; }
+.informacionBienestar { display: flex; flex-direction: column; flex: 1; padding: var(--espacio12) var(--espacio24) 0; gap: var(--espacio12); }
+.cabeceraTarjeta { display: flex; align-items: baseline; justify-content: space-between; gap: var(--espacio8); }
+.cabeceraTarjeta h3 { font-size: 1rem; }
+.duracionActividad { color: var(--colorTexto); font-size: var(--tamanoEtiqueta); white-space: nowrap; }
+.informacionBienestar p { font-size: .875rem; }
+.informacionBienestar .botonTexto { margin-top: auto; align-self: flex-start; font-weight: 600; }
+
+/* 14. Contacto */
+.presentacionContacto {
+    display: grid;
+    grid-template-columns: minmax(0, 40%) minmax(0, 1fr);
+    gap: var(--espacio24);
+    align-items: start;
+    padding-block: var(--espacio80) var(--espacio80);
+}
+.presentacionContacto p { font-size: .875rem; }
+.bloqueContacto {
+    display: grid;
+    grid-template-columns: minmax(0, 2.12fr) minmax(0, 1fr);
+    gap: var(--espacio32);
+    align-items: stretch;
+}
+.contenedorFormulario {
+    min-width: 0;
+    border: var(--grosorBorde) solid var(--colorBorde);
+    padding: var(--espacio32) var(--espacio32) var(--espacio120);
+}
+.bloqueContacto h2 { font-size: var(--tamanoH3); }
+.formularioContacto {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espacio16);
+    margin-top: var(--espacio32);
+}
+.camposFormulario {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: var(--espacio16) var(--espacio48);
+}
+.formularioContacto .campoFormulario { gap: var(--espacio4); }
+.formularioContacto input, .formularioContacto select, .formularioContacto textarea { font-size: .875rem; }
+.formularioContacto input::placeholder, .formularioContacto textarea::placeholder { color: var(--colorTexto); opacity: 1; }
+.formularioContacto textarea { min-height: 96px; }
+.formularioContacto .aceptacionCondiciones input { width: 16px; height: 16px; margin: 2px 0 0; }
+.textoCondiciones, .correoContacto { text-decoration: underline; }
+.formularioContacto .botonEnviar { width: 85%; margin-top: var(--espacio16); }
+.datosContacto {
+    min-width: 0;
+    background: var(--colorFondoCampo);
+    padding: var(--espacio32) var(--espacio80);
+}
+.indicadorContacto { color: var(--colorPrincipal); font-size: .875rem; }
+.datosContacto h2 { margin-block: var(--espacio16) var(--espacio24); }
+.datosContacto address { font-style: normal; }
+.datosContacto dl { display: grid; gap: var(--espacio48); }
+.datoContacto dt { font-size: var(--tamanoEtiqueta); font-weight: 600; color: var(--colorTexto); margin-bottom: var(--espacio8); }
+.datoContacto dd { font-size: .875rem; overflow-wrap: anywhere; }
+.datoContacto:nth-child(2) dd { font-family: var(--fuenteTitulos); font-size: var(--tamanoH4); }
+.ubicacionContacto {
+    max-width: 1168px;
+    padding-block: var(--espacio96) var(--espacio80);
+}
+.ubicacionContacto h2 { margin-bottom: var(--espacio48); }
+.contenedorMapa { border: var(--grosorBorde) solid var(--colorBorde); padding: var(--espacio16); }
+.mapaContacto { aspect-ratio: 2.24 / 1; background: var(--colorFondoCampo); }
+.mapaContacto iframe { display: block; width: 100%; height: 100%; border: 0; }
+
+/* Fase 4.10: ajustes visuales finales autorizados. */
+.cabecera > .contenedor { padding-block: var(--espacio12); }
+.piePagina > .contenedor { padding-block: var(--espacio24); }
+main:has(> .reservas) .tarjetas .tarjetaContenido { padding: var(--espacio16); }
+main:has(> .reservas) .citaDestacada blockquote { max-width: 1000px; }
+main:has(> .reservas) .introduccion { padding-block: var(--espacio64); }
+.imagenPanoramica img { aspect-ratio: 3.15 / 1; }
+.espaciosHotel img { aspect-ratio: 2.05 / 1; }
+main:has(> .presentacionHotel) .tarjetaInformativa { padding: var(--espacio24); }
+.historiaHotel { padding-bottom: var(--espacio96); }
+.espaciosHotel { padding-block: var(--espacio80); }
+.controlesSlider button { font-size: 1.125rem; }
+.listaHabitaciones { gap: var(--espacio120); }
+.tarifaHabitacion > div { align-self: center; }
+.imagenGastronomia img { aspect-ratio: 1.65 / 1; object-position: center; }
+.cabeceraTarjeta { min-height: 2.4em; }
+
+/* Integración de iconos SVG locales (versión 9.2) */
+.datoFicha .iconoFicha {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    vertical-align: middle;
+    margin-right: 4px;
+}
+.tarifaHabitacion img.iconoEnlace { width: 18px; height: 18px; }
+.botonMenuGastronomia img { width: 18px; height: 18px; margin-inline: auto; }
+
+/* Reproductor de vídeo de Inicio */
+.modalVideo {
+    width: min(960px, 92vw);
+    max-height: 90dvh;
+    margin: auto;
+    padding: var(--espacio16);
+    border: 0;
+    background: var(--colorFondo);
+    color: var(--colorTexto);
+    overflow: auto;
+}
+.modalVideo::backdrop {
+    background: rgb(10 18 13 / 80%);
+}
+.cabeceraVideo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--espacio12);
+    margin-bottom: var(--espacio12);
+}
+.cabeceraVideo h2 {
+    font-size: 1.25rem;
+}
+.botonCerrarVideo {
+    min-width: 44px;
+    min-height: 44px;
+    border: 1px solid var(--colorTexto);
+    background: var(--colorFondo);
+    color: var(--colorTexto);
+    font-size: 1.5rem;
+}
+.modalVideo video {
+    display: block;
+    width: 100%;
+    max-height: 70dvh;
+    background: var(--colorOscuro);
+}
+
+/* Estado accesible de las galerías, sin alterar su composición. */
+.estadoSlider {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+.botonMiniatura:focus-visible,
+.botonMiniatura[aria-pressed="true"]:focus-visible {
+    outline: 3px solid var(--colorTexto);
+    outline-offset: 2px;
+}
+
+/* Planos ilustrativos: conservar proporciones y transparencia. */
+.botonMiniatura.miniaturaPlano img,
+.sliderHabitacion .imagenPrincipal > img.imagenPlano {
+    object-fit: contain;
+    background: var(--colorFondo);
+}
+
+/* Acceso directo al contenido mediante teclado. */
+.saltoContenido {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    z-index: 1000;
+    padding: 12px 16px;
+    background-color: var(--colorTexto);
+    color: var(--colorBlanco);
+    transform: translateY(-200%);
+}
+.saltoContenido:focus {
+    transform: translateY(0);
+}
+.avisoCampos {
+    font-size: var(--tamanoEtiqueta);
+}
+
+/* Encabezados accesibles sin alterar la composición visual. */
+.soloLectores {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}

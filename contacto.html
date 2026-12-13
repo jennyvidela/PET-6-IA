@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacto | EL HOTEL</title>
+    <meta name="description" content="Contacta con nuestro hotel boutique de inspiración mediterránea para consultar información sobre alojamiento, experiencias y estancias.">
+    <link rel="stylesheet" href="css/estilos.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <script src="js/menu.js" defer></script>
+    <script src="js/contacto.js" defer></script>
+</head>
+<body>
+    <a class="saltoContenido" href="#contenidoPrincipal">Saltar al contenido principal</a>
+    <!-- Cabecera y navegación principal -->
+    <header class="cabecera">
+        <div class="contenedor">
+            <a class="logotipo" href="index.html">EL HOTEL</a>
+            <!-- El menú móvil se activa con JavaScript; sin él, los enlaces siguen visibles. -->
+            <button class="botonMenu" type="button"
+                    aria-label="Abrir menú" aria-expanded="false"
+                    aria-controls="menuPrincipal" hidden>
+                <span aria-hidden="true">☰</span>
+            </button>
+            <nav id="menuPrincipal" class="menuPrincipal" aria-label="Navegación principal">
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="hotel.html">El Hotel</a></li>
+                    <li><a href="habitaciones.html">Habitaciones</a></li>
+                    <li><a href="experiencias.html">Experiencias</a></li>
+                    <li><a class="activo" href="contacto.html" aria-current="page">Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <main id="contenidoPrincipal" tabindex="-1">
+        <section class="presentacionContacto contenedor">
+            <h1>Lorem &amp; Ipsum Dolor</h1>
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+        </section>
+        <section class="bloqueContacto contenedor" aria-label="Formulario y datos de contacto">
+            <div class="contenedorFormulario">
+                <h2>Lorem Ipsum Dolor &amp; Consectetur</h2>
+                <!-- Envío simulado mediante JavaScript. No se enviarán datos a un servidor. -->
+                <form class="formularioContacto" id="formularioContacto" method="post">
+                    <p class="avisoCampos">* Campos obligatorios</p>
+                    <div class="camposFormulario">
+                        <div class="campoFormulario">
+                            <label for="nombre">Nombre completo *</label>
+                            <input type="text" id="nombre" name="nombre" placeholder="Introduce tu nombre" autocomplete="name" required>
+                        </div>
+                        <div class="campoFormulario">
+                            <label for="correo">Correo electrónico *</label>
+                            <input type="email" id="correo" name="correo" placeholder="Introduce tu correo electrónico" autocomplete="email" required>
+                        </div>
+                        <div class="campoFormulario">
+                            <label for="telefono">Teléfono</label>
+                            <input type="tel" id="telefono" name="telefono" placeholder="Introduce tu teléfono" autocomplete="tel">
+                        </div>
+                        <div class="campoFormulario">
+                            <label for="tipologia">Motivo de consulta *</label>
+                            <select id="tipologia" name="tipologia" required>
+                                <option value="" selected disabled>Selecciona un motivo</option>
+                                <option value="reserva">Reserva de alojamiento</option>
+                                <option value="habitaciones">Información sobre habitaciones</option>
+                                <option value="gastronomia">Gastronomía</option>
+                                <option value="bienestar">Bienestar y experiencias</option>
+                                <option value="general">Información general</option>
+                            </select>
+                        </div>
+                        <div class="campoFormulario">
+                            <label for="fechaEntrada">Fecha de entrada</label>
+                            <input type="date" id="fechaEntrada" name="fechaEntrada">
+                        </div>
+                        <div class="campoFormulario">
+                            <label for="fechaSalida">Fecha de salida</label>
+                            <input type="date" id="fechaSalida" name="fechaSalida">
+                        </div>
+                    </div>
+                    <div class="campoFormulario campoMensaje">
+                        <label for="mensaje">Mensaje</label>
+                        <textarea id="mensaje" name="mensaje" rows="5" placeholder="Escribe tu consulta"></textarea>
+                    </div>
+                    <div class="aceptacionCondiciones">
+                        <input type="checkbox" id="condiciones" name="condiciones" required>
+                        <label for="condiciones">Lorem ipsum dolor sit amet, consectetur adipiscing elit. sed do eiusmod <span class="textoCondiciones">lorem ipsum dolor</span> sit amet tempor incididunt.</label>
+                    </div>
+                    <!-- El destino de las condiciones está pendiente. -->
+                    <button class="botonEnviar" type="submit" disabled>Enviar consulta</button>
+                    <p class="mensajeEnviado" role="status" aria-live="polite"></p>
+                </form>
+            </div>
+            <aside class="datosContacto" aria-labelledby="tituloDatosContacto">
+                <span class="indicadorContacto" aria-hidden="true">●</span>
+                <h2 id="tituloDatosContacto">Lorem Ipsum Dolor</h2>
+                <address>
+                    <dl>
+                        <div class="datoContacto">
+                            <dt>Lorem Ipsum Locus</dt>
+                            <dd>Lorem Ipsum Dolor Sit, Km 0.0<br>00000 Lorem Ipsum, Dolor<br>Lorem Insula — Consectetur</dd>
+                        </div>
+                        <div class="datoContacto">
+                            <dt>Lorem Receptio &amp; Ipsum</dt>
+                            <dd>+00 000 00 00 00</dd>
+                        </div>
+                        <div class="datoContacto">
+                            <dt>Lorem Epistula &amp; Sollicitudo</dt>
+                            <dd><span class="correoContacto">lorem@ipsumdolor.com</span></dd>
+                        </div>
+                        <div class="datoContacto">
+                            <dt>Lorem Editorialis &amp; Architectura</dt>
+                            <dd><span class="correoContacto">ipsum@loremboutique.com</span></dd>
+                        </div>
+                    </dl>
+                </address>
+            </aside>
+        </section>
+        <section class="ubicacionContacto contenedor">
+            <h2>Lorem Ipsum Emplazamentum</h2>
+            <div class="contenedorMapa">
+                <div class="mapaContacto">
+                    <!-- Mapa de Mallorca proporcionado por la diseñadora. -->
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d393421.904513137!2d2.9116515!3d39.61349795!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1297b8766606c129%3A0xb7eb9bff02d2ecc0!2sMallorca!5e0!3m2!1ses-419!2ses!4v1797078442066!5m2!1ses-419!2ses"
+                        title="Mapa de ubicación del hotel en Mallorca"
+                        width="600"
+                        height="450"
+                        allowfullscreen
+                        loading="lazy"
+                        referrerpolicy="strict-origin-when-cross-origin">
+                    </iframe>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer class="piePagina">
+        <div class="contenedor">
+            <a class="logotipo" href="index.html">EL HOTEL</a>
+            <nav aria-label="Navegación del pie de página">
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="hotel.html">El Hotel</a></li>
+                    <li><a href="habitaciones.html">Habitaciones</a></li>
+                    <li><a href="experiencias.html">Experiencias</a></li>
+                    <li><a href="contacto.html" aria-current="page">Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+    </footer>
+</body>
+</html>

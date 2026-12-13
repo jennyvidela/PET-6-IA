@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Habitaciones | EL HOTEL</title>
+    <meta name="description" content="Descubre las habitaciones de nuestro hotel boutique de inspiración mediterránea, sus espacios, detalles y características.">
+    <link rel="stylesheet" href="css/estilos.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <script src="js/menu.js" defer></script>
+    <script src="js/habitaciones.js" defer></script>
+</head>
+<body>
+    <a class="saltoContenido" href="#contenidoPrincipal">Saltar al contenido principal</a>
+    <!-- Cabecera y navegación principal -->
+    <header class="cabecera">
+        <div class="contenedor">
+            <a class="logotipo" href="index.html">EL HOTEL</a>
+            <!-- El menú móvil se activa con JavaScript; sin él, los enlaces siguen visibles. -->
+            <button class="botonMenu" type="button"
+                    aria-label="Abrir menú" aria-expanded="false"
+                    aria-controls="menuPrincipal" hidden>
+                <span aria-hidden="true">☰</span>
+            </button>
+            <nav id="menuPrincipal" class="menuPrincipal" aria-label="Navegación principal">
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="hotel.html">El Hotel</a></li>
+                    <li><a class="activo" href="habitaciones.html" aria-current="page">Habitaciones</a></li>
+                    <li><a href="experiencias.html">Experiencias</a></li>
+                    <li><a href="contacto.html">Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <main id="contenidoPrincipal" tabindex="-1">
+        <section class="presentacionHabitaciones contenedor">
+            <h1>Lorem Ipsum &amp; Dolor</h1>
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+        </section>
+        <section class="listaHabitaciones contenedor" aria-label="Habitaciones">
+            <article class="habitacion" aria-labelledby="tituloHabitacion1">
+                <div class="sliderHabitacion" id="sliderHabitacion1" role="group" aria-label="Galería de Lorem Ipsum Dolor">
+                    <div class="imagenPrincipal">
+                        <img src="assets/imagenes/habitacion03.jpg" alt="Habitación con terraza y vistas al mar" width="1264" height="848">
+                        <!-- Los controles se activan mediante habitaciones.js. -->
+                        <div class="controlesSlider">
+                            <button class="botonAnterior" type="button" aria-label="Imagen anterior" disabled>←</button>
+                            <button class="botonSiguiente" type="button" aria-label="Imagen siguiente" disabled>→</button>
+                        </div>
+                    </div>
+                    <div class="miniaturas">
+                        <button class="botonMiniatura" type="button" data-indice="1" aria-label="Ver imagen: Cama junto a un ventanal arqueado" disabled>
+                            <img src="assets/imagenes/dormitorio01.jpg" alt="Cama junto a un ventanal arqueado" width="1024" height="1024" loading="lazy">
+                        </button>
+                        <button class="botonMiniatura" type="button" data-indice="2" aria-label="Ver imagen: Terraza con olivo y vistas al mar" disabled>
+                            <img src="assets/imagenes/terraza01.jpg" alt="Terraza con olivo y vistas al mar" width="1024" height="1024" loading="lazy">
+                        </button>
+                        <button class="botonMiniatura" type="button" data-indice="3" aria-label="Ver imagen: Lavabo de piedra sobre mueble de madera" disabled>
+                            <img src="assets/imagenes/bano01.jpg" alt="Lavabo de piedra sobre mueble de madera" width="1024" height="1024" loading="lazy">
+                        </button>
+                        <!-- Plano ilustrativo de referencia. -->
+                        <button class="botonMiniatura miniaturaPlano" type="button" data-indice="4" aria-label="Ver plano ilustrativo de la habitación 1" disabled>
+                            <img src="assets/imagenes/plano01.webp" alt="Plano ilustrativo de la habitación 1" width="719" height="464" loading="lazy">
+                        </button>
+                    </div>
+                    <p class="estadoSlider" role="status" aria-live="polite" aria-atomic="true"></p>
+                </div>
+                <div class="informacionHabitacion">
+                    <h2 id="tituloHabitacion1">Lorem Ipsum Dolor</h2>
+                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer nec odio. Praesent libero. Sed cursus ante dapibus diam. Sed nisi. Nulla quis sem at nibh elementum imperdiet. Duis sagittis ipsum. Praesent mauris fusce nec tellus sed augue semper porta.</p>
+                    <div class="fichaTecnica">
+                        <div class="cabeceraFicha">
+                            <h3>Ficha técnica // Lorem ipsum</h3>
+                        </div>
+                        <dl>
+                            <div class="datoFicha">
+                                <dt><img class="iconoFicha" src="assets/iconos/superficie.svg" alt="" width="16" height="16" aria-hidden="true"> Superficie</dt>
+                                <dd>00 m² lorem + 00 m² ipsum</dd>
+                            </div>
+                            <div class="datoFicha">
+                                <dt><img class="iconoFicha" src="assets/iconos/cama.svg" alt="" width="16" height="16" aria-hidden="true"> Configuración cama</dt>
+                                <dd>Lorem Ipsum (000 x 000 cm)</dd>
+                            </div>
+                            <div class="datoFicha">
+                                <dt><img class="iconoFicha" src="assets/iconos/zonaExterior.svg" alt="" width="16" height="16" aria-hidden="true"> Zona exterior</dt>
+                                <dd>Lorem ipsum dolor sit amet</dd>
+                            </div>
+                            <div class="datoFicha">
+                                <dt><img class="iconoFicha" src="assets/iconos/bano.svg" alt="" width="16" height="16" aria-hidden="true"> Cuarto de baño</dt>
+                                <dd>Lorem ipsum &amp; dolor sit</dd>
+                            </div>
+                            <div class="datoFicha">
+                                <dt><img class="iconoFicha" src="assets/iconos/vistas.svg" alt="" width="16" height="16" aria-hidden="true"> Exposición &amp; vistas</dt>
+                                <dd>Lorem ipsum dolor sit amet consectetur adipiscing elit</dd>
+                            </div>
+                        </dl>
+                    </div>
+                    <div class="tarifaHabitacion">
+                        <div>
+                            <p>Tarifa de referencia</p>
+                            <p class="precioHabitacion">Lorem €000</p>
+                        </div>
+                        <p>/ LOREM + IPSUM</p>
+                        <!-- Destino pendiente de confirmación. -->
+                        <button class="botonPrincipal" type="button" disabled>LOREM IPSUM</button>
+                        <img class="iconoEnlace" src="assets/iconos/compartir.svg" alt="" width="18" height="18" aria-hidden="true">
+                    </div>
+                </div>
+            </article>
+            <article class="habitacion habitacionInvertida" aria-labelledby="tituloHabitacion2">
+                <div class="sliderHabitacion" id="sliderHabitacion2" role="group" aria-label="Galería de Consectetur Adipiscing">
+                    <div class="imagenPrincipal">
+                        <img src="assets/imagenes/habitacion01.jpg" alt="Habitación con muro de piedra y ventanal amplio" width="1264" height="848" loading="lazy">
+                        <!-- Los controles se activan mediante habitaciones.js. -->
+                        <div class="controlesSlider">
+                            <button class="botonAnterior" type="button" aria-label="Imagen anterior" disabled>←</button>
+                            <button class="botonSiguiente" type="button" aria-label="Imagen siguiente" disabled>→</button>
+                        </div>
+                    </div>
+                    <div class="miniaturas">
+                        <button class="botonMiniatura" type="button" data-indice="1" aria-label="Ver imagen: Cama con cabecero de fibra natural" disabled>
+                            <img src="assets/imagenes/dormitorio02.jpg" alt="Cama con cabecero de fibra natural" width="1024" height="1024" loading="lazy">
+                        </button>
+                        <button class="botonMiniatura" type="button" data-indice="2" aria-label="Ver imagen: Terraza con pérgola y vistas a la costa" disabled>
+                            <img src="assets/imagenes/terraza02.jpg" alt="Terraza con pérgola y vistas a la costa" width="1024" height="1024" loading="lazy">
+                        </button>
+                        <button class="botonMiniatura" type="button" data-indice="3" aria-label="Ver imagen: Baño de piedra con ventana arqueada" disabled>
+                            <img src="assets/imagenes/bano02.jpg" alt="Baño de piedra con ventana arqueada" width="1024" height="1024" loading="lazy">
+                        </button>
+                        <!-- Plano ilustrativo de referencia. -->
+                        <button class="botonMiniatura miniaturaPlano" type="button" data-indice="4" aria-label="Ver plano ilustrativo de la habitación 2" disabled>
+                            <img src="assets/imagenes/plano02.webp" alt="Plano ilustrativo de la habitación 2" width="635" height="412" loading="lazy">
+                        </button>
+                    </div>
+                    <p class="estadoSlider" role="status" aria-live="polite" aria-atomic="true"></p>
+                </div>
+                <div class="informacionHabitacion">
+                    <h2 id="tituloHabitacion2">Consectetur Adipiscing</h2>
+                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+                    <div class="fichaTecnica">
+                        <div class="cabeceraFicha">
+                            <h3>Ficha técnica // Lorem ipsum</h3>
+                            <p class="estadoHabitacion">Status: Lorem</p>
+                        </div>
+                        <dl>
+                            <div class="datoFicha">
+                                <dt><img class="iconoFicha" src="assets/iconos/superficie.svg" alt="" width="16" height="16" aria-hidden="true"> Superficie</dt>
+                                <dd>000 m² + 000 m² lorem ipsum</dd>
+                            </div>
+                            <div class="datoFicha">
+                                <dt><img class="iconoFicha" src="assets/iconos/cama.svg" alt="" width="16" height="16" aria-hidden="true"> Dormitorios</dt>
+                                <dd>0 Lorem Ipsum Dolor</dd>
+                            </div>
+                            <div class="datoFicha">
+                                <dt><img class="iconoFicha" src="assets/iconos/piscina.svg" alt="" width="16" height="16" aria-hidden="true"> Piscina</dt>
+                                <dd>Lorem ipsum dolor sit amet (00m)</dd>
+                            </div>
+                            <div class="datoFicha">
+                                <dt><img class="iconoFicha" src="assets/iconos/gastronomia.svg" alt="" width="16" height="16" aria-hidden="true"> Cocina / Living</dt>
+                                <dd>Lorem ipsum dolor &amp; sit amet</dd>
+                            </div>
+                            <div class="datoFicha">
+                                <dt><img class="iconoFicha" src="assets/iconos/cajaFuerte.svg" alt="" width="16" height="16" aria-hidden="true"> Entorno privado</dt>
+                                <dd>Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod</dd>
+                            </div>
+                        </dl>
+                    </div>
+                    <div class="tarifaHabitacion">
+                        <div>
+                            <p>Tarifa de referencia</p>
+                            <p class="precioHabitacion">Lorem €0.000</p>
+                        </div>
+                        <p>/ LOREM + IPSUM</p>
+                        <!-- Destino pendiente de confirmación. -->
+                        <button class="botonPrincipal" type="button" disabled>LOREM IPSUM</button>
+                        <img class="iconoEnlace" src="assets/iconos/compartir.svg" alt="" width="18" height="18" aria-hidden="true">
+                    </div>
+                </div>
+            </article>
+            <article class="habitacion" aria-labelledby="tituloHabitacion3">
+                <div class="sliderHabitacion" id="sliderHabitacion3" role="group" aria-label="Galería de Sed Do Eiusmod">
+                    <div class="imagenPrincipal">
+                        <img src="assets/imagenes/habitacion02.jpg" alt="Habitación con acceso a terraza y olivo" width="1264" height="848" loading="lazy">
+                        <!-- Los controles se activan mediante habitaciones.js. -->
+                        <div class="controlesSlider">
+                            <button class="botonAnterior" type="button" aria-label="Imagen anterior" disabled>←</button>
+                            <button class="botonSiguiente" type="button" aria-label="Imagen siguiente" disabled>→</button>
+                        </div>
+                    </div>
+                    <div class="miniaturas">
+                        <button class="botonMiniatura" type="button" data-indice="1" aria-label="Ver imagen: Cama con cabecero de madera y pared de piedra" disabled>
+                            <img src="assets/imagenes/dormitorio03.jpg" alt="Cama con cabecero de madera y pared de piedra" width="1024" height="1024" loading="lazy">
+                        </button>
+                        <button class="botonMiniatura" type="button" data-indice="2" aria-label="Ver imagen: Terraza con sillones y plantas frente al mar" disabled>
+                            <img src="assets/imagenes/terraza03.jpg" alt="Terraza con sillones y plantas frente al mar" width="1024" height="1024" loading="lazy">
+                        </button>
+                        <button class="botonMiniatura" type="button" data-indice="3" aria-label="Ver imagen: Baño con espejo circular y ducha de piedra" disabled>
+                            <img src="assets/imagenes/bano03.jpg" alt="Baño con espejo circular y ducha de piedra" width="1024" height="1024" loading="lazy">
+                        </button>
+                        <!-- Plano ilustrativo de referencia. -->
+                        <button class="botonMiniatura miniaturaPlano" type="button" data-indice="4" aria-label="Ver plano ilustrativo de la habitación 3" disabled>
+                            <img src="assets/imagenes/plano03.webp" alt="Plano ilustrativo de la habitación 3" width="886" height="581" loading="lazy">
+                        </button>
+                    </div>
+                    <p class="estadoSlider" role="status" aria-live="polite" aria-atomic="true"></p>
+                </div>
+                <div class="informacionHabitacion">
+                    <h2 id="tituloHabitacion3">Sed Do Eiusmod</h2>
+                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi sagittis, sem quis lacinia faucibus, orci ipsum gravida tortor, vel interdum mi sapien ut justo. Nulla facilisi. Suspendisse potenti.</p>
+                    <div class="fichaTecnica">
+                        <div class="cabeceraFicha">
+                            <h3>Ficha técnica // Lorem ipsum</h3>
+                            <p class="estadoHabitacion">Status: Lorem</p>
+                        </div>
+                        <dl>
+                            <div class="datoFicha">
+                                <dt><img class="iconoFicha" src="assets/iconos/superficie.svg" alt="" width="16" height="16" aria-hidden="true"> Superficie</dt>
+                                <dd>000 m² lorem + 00 m² ipsum</dd>
+                            </div>
+                            <div class="datoFicha">
+                                <dt><img class="iconoFicha" src="assets/iconos/cama.svg" alt="" width="16" height="16" aria-hidden="true"> Configuración cama</dt>
+                                <dd>Lorem Ipsum (000 x 000 cm)</dd>
+                            </div>
+                            <div class="datoFicha">
+                                <dt><img class="iconoFicha" src="assets/iconos/ambiente.svg" alt="" width="16" height="16" aria-hidden="true"> Ambiente</dt>
+                                <dd>Lorem ipsum dolor sit amet</dd>
+                            </div>
+                            <div class="datoFicha">
+                                <dt><img class="iconoFicha" src="assets/iconos/wellness.svg" alt="" width="16" height="16" aria-hidden="true"> Wellness privado</dt>
+                                <dd>Lorem ipsum dolor sit amet</dd>
+                            </div>
+                            <div class="datoFicha">
+                                <dt><img class="iconoFicha" src="assets/iconos/orientacion.svg" alt="" width="16" height="16" aria-hidden="true"> Orientación geográfica</dt>
+                                <dd>Lorem ipsum dolor sit amet consectetur adipiscing elit</dd>
+                            </div>
+                        </dl>
+                    </div>
+                    <div class="tarifaHabitacion">
+                        <div>
+                            <p>Tarifa de referencia</p>
+                            <p class="precioHabitacion">Lorem €0.000</p>
+                        </div>
+                        <p>/ LOREM + IPSUM</p>
+                        <!-- Destino pendiente de confirmación. -->
+                        <button class="botonPrincipal" type="button" disabled>LOREM IPSUM</button>
+                        <img class="iconoEnlace" src="assets/iconos/compartir.svg" alt="" width="18" height="18" aria-hidden="true">
+                    </div>
+                </div>
+            </article>
+        </section>
+    </main>
+    <footer class="piePagina">
+        <div class="contenedor">
+            <a class="logotipo" href="index.html">EL HOTEL</a>
+            <nav aria-label="Navegación del pie de página">
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="hotel.html">El Hotel</a></li>
+                    <li><a href="habitaciones.html" aria-current="page">Habitaciones</a></li>
+                    <li><a href="experiencias.html">Experiencias</a></li>
+                    <li><a href="contacto.html">Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+    </footer>
+</body>
+</html>

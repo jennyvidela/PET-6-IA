@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Experiencias | EL HOTEL</title>
+    <meta name="description" content="Descubre las experiencias de gastronomía, coctelería y bienestar de nuestro hotel boutique de inspiración mediterránea.">
+    <link rel="stylesheet" href="css/estilos.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <script src="js/menu.js" defer></script>
+</head>
+<body>
+    <a class="saltoContenido" href="#contenidoPrincipal">Saltar al contenido principal</a>
+    <!-- Cabecera y navegación principal -->
+    <header class="cabecera">
+        <div class="contenedor">
+            <a class="logotipo" href="index.html">EL HOTEL</a>
+            <!-- El menú móvil se activa con JavaScript; sin él, los enlaces siguen visibles. -->
+            <button class="botonMenu" type="button"
+                    aria-label="Abrir menú" aria-expanded="false"
+                    aria-controls="menuPrincipal" hidden>
+                <span aria-hidden="true">☰</span>
+            </button>
+            <nav id="menuPrincipal" class="menuPrincipal" aria-label="Navegación principal">
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="hotel.html">El Hotel</a></li>
+                    <li><a href="habitaciones.html">Habitaciones</a></li>
+                    <li><a class="activo" href="experiencias.html" aria-current="page">Experiencias</a></li>
+                    <li><a href="contacto.html">Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <main id="contenidoPrincipal" tabindex="-1">
+        <section class="presentacionExperiencias contenedor">
+            <div class="tituloPresentacion">
+                <h1>Lorem Ipsum</h1>
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit sosiego.</p>
+            </div>
+            <div class="detallePresentacion">
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Vivamus elementum semper nisi eniam quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+                <ul class="indicadoresExperiencias">
+                    <li><strong>03</strong> <span>LOREM CURADAS</span></li>
+                    <li><strong>08</strong> <span>RITUALES IPSUM</span></li>
+                    <li><strong>100%</strong> <span>TERRITORIO LOREM</span></li>
+                </ul>
+            </div>
+        </section>
+        <section class="gastronomia contenedor">
+            <h2>Lorem Ipsum Dolor Sit</h2>
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Terrestral cultus et mare nostrum: ingredientes recolectados al amanecer en nuestro huerto orgánico contiguo a la cala.</p>
+            <div class="bloqueGastronomia">
+                <div class="imagenGastronomia">
+                    <img src="assets/imagenes/platoGastronomia.jpg" alt="Camarero terminando la presentación de un plato en una terraza" width="1264" height="848" loading="lazy">
+                </div>
+                <div class="informacionGastronomia">
+                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Proin nec feugiat urna. Curabitur sed massa tellus. Los frutos, hierbas aromáticas y hortalizas crecen bajo la salinidad directa del mar Balear.</p>
+                    <h3>Esquema: Menú Lorem "Ipsum" (7 pasos)</h3>
+                    <ol class="listaMenu" type="I">
+                        <li><span>Lorem ipsum dolor sit amet, consectetur</span> <span>P.01</span></li>
+                        <li><span>Sed do eiusmod tempor incididunt ut labore</span> <span>P.02</span></li>
+                        <li><span>Dolore magna aliqua ut enim ad minim</span> <span>P.03</span></li>
+                        <li><span>Quis nostrud exercitation ullamco laboris</span> <span>P.04</span></li>
+                    </ol>
+                    <div class="accionesGastronomia">
+                        <p class="horarios">LOREM: 13:00 - 16:00 IPSUM: 20:00 - 23:30</p>
+                        <div class="grupoBotones">
+                            <!-- Destinos pendientes de confirmación. -->
+                            <button class="botonPrincipal" type="button" disabled>Lorem Ipsum</button>
+                            <button class="botonMenuGastronomia" type="button" aria-label="Consultar menú" disabled><img src="assets/iconos/libro.svg" alt="" width="18" height="18" aria-hidden="true"></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="cocteleria contenedor">
+            <div class="informacionCocteleria">
+                <h2>Lorem Ipsum Dolor</h2>
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Mixología botánica con destilados infusionados in situ y vermuts artesanales frente al crepúsculo.</p>
+                <p class="horarios">LOREM: 18:30 - 01:00<br>IPSUM: LOREM DOLOR SIT AMET</p>
+                <button class="botonTexto" type="button" disabled>Lorem Ipsum Dolor →</button>
+            </div>
+            <div class="imagenCocteleria">
+                <img src="assets/imagenes/cocteleria.jpg" alt="Dos cócteles con romero y naranja en una terraza frente al mar" width="1584" height="672" loading="lazy">
+                <span class="textoSuperpuesto">LOREM IPSUM</span>
+            </div>
+        </section>
+        <section class="bannerBienestar">
+            <div class="contenedor">
+                <div>
+                    <h2>Lorem Ipsum Dolor</h2>
+                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nuestra filosofía de relajación se fundamenta en la pureza mineral de las salinas insulares y las esencias destiladas de lavanda silvestre y pino carrasco.</p>
+                </div>
+                <button class="botonPrincipal" type="button" disabled>Lorem Ipsum Dolor</button>
+            </div>
+        </section>
+        <section class="actividadesBienestar contenedor" aria-labelledby="tituloActividades">
+            <h2 id="tituloActividades" class="soloLectores">Actividades de bienestar</h2>
+            <article class="tarjetaBienestar">
+                <div class="imagenBienestar">
+                    <img src="assets/imagenes/spa.jpg" alt="Espacio de spa con bañera de piedra y ventanal arqueado" width="1264" height="848" loading="lazy">
+                </div>
+                <div class="informacionBienestar">
+                    <div class="cabeceraTarjeta">
+                        <h3>Lorem Ipsum Dolor Sit</h3>
+                        <span class="duracionActividad">60 MIN</span>
+                    </div>
+                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Caldarium, tepidarium y balsa fría excavada en la propia roca arenisca para una descompresión profunda.</p>
+                    <button class="botonTexto" type="button" disabled>Lorem Ipsum Dolor →</button>
+                </div>
+            </article>
+            <article class="tarjetaBienestar">
+                <div class="imagenBienestar">
+                    <img src="assets/imagenes/masaje.jpg" alt="Masaje de espalda con cristales de sal" width="1264" height="848" loading="lazy">
+                </div>
+                <div class="informacionBienestar">
+                    <div class="cabeceraTarjeta">
+                        <h3>Lorem Ipsum Dolor Sit &amp; Amet</h3>
+                        <span class="duracionActividad">75 MIN</span>
+                    </div>
+                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fricción suave con cristales puros de las salinas costeras y envoltura aromática en bálsamo de romero salvaje.</p>
+                    <button class="botonTexto" type="button" disabled>Lorem Ipsum →</button>
+                </div>
+            </article>
+            <article class="tarjetaBienestar">
+                <div class="imagenBienestar">
+                    <img src="assets/imagenes/yoga.jpg" alt="Persona practicando yoga frente al mar al amanecer" width="1264" height="848" loading="lazy">
+                </div>
+                <div class="informacionBienestar">
+                    <div class="cabeceraTarjeta">
+                        <h3>Lorem Ipsum Dolor Sit Amet</h3>
+                    </div>
+                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sesión de respiración pranayama y vinyasa consciente sobre el mirador rocoso al amanecer.</p>
+                    <button class="botonTexto" type="button" disabled>Lorem // Ipsum Dolor →</button>
+                </div>
+            </article>
+        </section>
+    </main>
+    <footer class="piePagina">
+        <div class="contenedor">
+            <a class="logotipo" href="index.html">EL HOTEL</a>
+            <nav aria-label="Navegación del pie de página">
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="hotel.html">El Hotel</a></li>
+                    <li><a href="habitaciones.html">Habitaciones</a></li>
+                    <li><a href="experiencias.html" aria-current="page">Experiencias</a></li>
+                    <li><a href="contacto.html">Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+    </footer>
+</body>
+</html>
